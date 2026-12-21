@@ -1,0 +1,529 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agriculture News Desk &amp; Weekly Crop Dispatches — Terra &amp; Hearth</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F6F3EC',
+        'surface-container-low': '#EFECE4',
+        'surface-container': '#E8E4DA',
+        'on-surface': '#1F1E1C',
+        'on-surface-variant': '#5A5751',
+        'outline': '#8C877C',
+        'outline-variant': '#D8D3C8',
+        'primary': '#214231',
+        'on-primary': '#F6F3EC',
+        'secondary': '#A64B2A',
+        'on-secondary': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'xs': '2px',
+        'sm': '2px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Playfair Display"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'caption-italic': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.9px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '1.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'tab-switch': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .drop-cap::first-letter {
+      float: left;
+      font-family: "Playfair Display", serif;
+      font-size: 3.5rem;
+      line-height: 0.85;
+      padding-right: 0.5rem;
+      padding-top: 0.2rem;
+      font-weight: 700;
+      color: #1F1E1C;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-surface-container selection:text-on-surface">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER & MASTHEAD (SHELL PARITY) -->
+    <header class="w-full max-w-[1240px] mx-auto px-md md:px-xl pt-md">
+      <!-- Top Utility Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-sm pb-sm border-b border-outline-variant">
+        <p class="font-label text-label-sm uppercase text-on-surface-variant">
+          <span data-design-text-token="label-sm">Vol. IV · No. 12 — Monday, 21 December 2026</span>
+        </p>
+
+        <div class="flex items-center gap-sm">
+          <form id="header-search-form" class="hidden items-center border-b border-on-surface" onsubmit="handleSearchSubmit(event)">
+            <label for="journal-search-input" class="sr-only">Search crop dispatches</label>
+            <input id="journal-search-input" type="search" placeholder="Search crops, mandis, districts..." class="bg-transparent border-0 focus:ring-0 px-xs py-xs font-body text-body-sm text-on-surface placeholder:text-on-surface-variant w-48 md:w-64">
+            <button type="submit" class="font-label text-label-sm uppercase text-primary px-xs py-xs hover:text-secondary transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Go</span>
+            </button>
+          </form>
+          <button id="search-toggle-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-expanded="false" aria-controls="header-search-form" onclick="toggleSearch()" class="inline-flex items-center gap-xs px-sm py-xs rounded-none border border-transparent hover:border-outline-variant bg-surface text-on-surface font-label text-label-sm uppercase transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">search</span>
+            <span data-design-text-token="label-sm">Search</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Feedback Banner -->
+      <div id="search-results-bar" hidden class="bg-surface-container-low border-b border-outline-variant px-md py-sm flex items-center justify-between gap-md">
+        <p id="search-results-summary" class="font-body text-body-sm text-on-surface"></p>
+        <button type="button" onclick="clearSearch()" class="font-label text-label-sm uppercase text-secondary border-b border-secondary">
+          <span data-design-text-token="label-sm">Clear</span>
+        </button>
+      </div>
+
+      <!-- Centered Masthead -->
+      <div class="py-lg md:py-xl text-center">
+        <a href="../terra-and-hearth-journal/TerraAndHearthJournal.html" class="inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+          <span class="block font-display text-display-xl-mobile md:text-display-xl text-on-surface tracking-tight" data-design-text-token="display-xl">
+            TERRA &amp; HEARTH
+          </span>
+        </a>
+        <p class="mt-xs font-caption italic text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          An Independent Journal of Soil, Wellness &amp; Home Kitchens
+        </p>
+      </div>
+
+      <!-- Centered Middle-Top Tab Bar (Agriculture News Active) -->
+      <nav aria-label="Primary journal sections" class="w-full">
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Journal desks" class="flex flex-wrap items-center justify-center gap-x-lg md:gap-x-xl gap-y-sm border-y border-outline-variant py-md">
+            <a href="../terra-and-hearth-journal/TerraAndHearthJournal.html" role="tab" id="tab-overview" aria-selected="false" tabindex="-1" class="pb-xs border-b-2 border-transparent font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-tab-switch">
+              <span data-design-text-token="label-md">Overview</span>
+            </a>
+            <a href="#top" role="tab" id="tab-agriculture" aria-selected="true" tabindex="0" class="pb-xs border-b-2 border-secondary font-label text-label-md uppercase text-on-surface transition-colors duration-tab-switch">
+              <span data-design-text-token="label-md">Agriculture News</span>
+            </a>
+            <a href="../terra-and-hearth-journal/TerraAndHearthJournal.html#ayurvedic" role="tab" id="tab-ayurvedic" aria-selected="false" tabindex="-1" class="pb-xs border-b-2 border-transparent font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-tab-switch">
+              <span data-design-text-token="label-md">Ayurvedic</span>
+            </a>
+            <a href="../terra-and-hearth-journal/TerraAndHearthJournal.html#food" role="tab" id="tab-food" aria-selected="false" tabindex="-1" class="pb-xs border-b-2 border-transparent font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-tab-switch">
+              <span data-design-text-token="label-md">Home-Cooked Food</span>
+            </a>
+            <a href="../terra-and-hearth-journal/TerraAndHearthJournal.html#info" role="tab" id="tab-info" aria-selected="false" tabindex="-1" class="pb-xs border-b-2 border-transparent font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-tab-switch">
+              <span data-design-text-token="label-md">Get More Info</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT: AGRICULTURE NEWS DESK -->
+    <main id="top" class="flex-1 w-full max-w-[1240px] mx-auto px-md md:px-xl">
+
+      <!-- Desk Header & Topic Filter Bar -->
+      <section class="py-xl border-b border-outline-variant">
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">
+            Desk 01 · Agriculture News &amp; Weekly Crop Dispatches · Karnataka &amp; Deccan Plateau
+          </span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            Field Reports from the Soil, Tank Beds &amp; Rural Mandis
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            Weekly ground dispatches on smallholder crop transitions, rain-fed millet revival, groundwater recharge, and cooperative procurement across South India.
+          </p>
+        </div>
+
+        <!-- Sharp-edged Desk Topic Filters -->
+        <div class="mt-lg pt-md border-t border-outline-variant flex flex-wrap items-center gap-md" role="group" aria-label="Filter agriculture dispatches">
+          <span class="font-label text-label-sm uppercase text-on-surface-variant">Topic:</span>
+          <button type="button" onclick="filterTopic('all', this)" class="topic-btn font-label text-label-md uppercase text-on-surface border-b-2 border-secondary pb-xs">All Dispatches</button>
+          <button type="button" onclick="filterTopic('millets', this)" class="topic-btn font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface border-b-2 border-transparent pb-xs">Soil &amp; Millets</button>
+          <button type="button" onclick="filterTopic('irrigation', this)" class="topic-btn font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface border-b-2 border-transparent pb-xs">Monsoon &amp; Irrigation</button>
+          <button type="button" onclick="filterTopic('mandi', this)" class="topic-btn font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface border-b-2 border-transparent pb-xs">MSP &amp; Mandi Prices</button>
+          <button type="button" onclick="filterTopic('portraits', this)" class="topic-btn font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface border-b-2 border-transparent pb-xs">Farmer Portraits</button>
+        </div>
+      </section>
+
+      <!-- Lead Broadsheet Feature -->
+      <section class="py-xl md:py-2xl border-b border-outline-variant" aria-labelledby="lead-ag-title">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+          <figure class="lg:col-span-7 flex flex-col gap-xs">
+            <div class="border border-outline-variant rounded-xs overflow-hidden bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2OJpoHF47nEzmExvvdabyDyWTDXc4sBgS0VHj53QtkICnlHoZBpxCK6LjRRDyPZuYPQPC07eVhAlzprAP0NuzpsIIKqwM0_uz8B3rQYc4ah-U85PLJ4YI0Hp__3zALZLJKHhE5bg4tGm7m7iE1Up2lDHMVuJ89szyxKuf2AHcKAh7hqmB_ZEI06rcIL4Smd799xdgSO5lzHFrNE2rPgDYAg1GbQJFKk18kbRdVnBDJWR6OdqEOjOtErI" alt="Sunrise over green farmland with a farmer operating a tractor sprayer beside a wooden Agriculture sign" class="w-full h-auto aspect-video object-cover block">
+            </div>
+            <figcaption class="font-caption text-caption-italic italic text-on-surface-variant" data-design-text-token="caption-italic">
+              Mandya District, 6:15 AM — Early morning bio-foliar care across rain-fed winter plots where 42 farming families rotated back to native foxtail and little millet.
+            </figcaption>
+          </figure>
+
+          <div class="lg:col-span-5 flex flex-col gap-md">
+            <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">
+              Lead Dispatch · Soil &amp; Millets
+            </span>
+            <h2 id="lead-ag-title" class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Why Mandya's Smallholders Are Returning to Rain-Fed Foxtail Millet
+            </h2>
+            <p class="font-body text-body-sm text-on-surface-variant text-balance" data-design-text-token="body-sm">
+              By Raghavendra Kulkarni · Field Dispatch from Mandya &amp; Tumakuru · 21 Dec 2026
+            </p>
+            <p class="drop-cap font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+              Before six in the morning, the red soil along the Cauvery basin still holds the cool dampness of December dew. Across three-acre family plots that spent the past decade under water-intensive sugarcane, rows of hardy foxtail millet and pigeon pea are standing tall—requiring less than a third of the groundwater.
+            </p>
+            <p id="lead-story-more" hidden class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Local cooperatives in Mandya and Tumakuru report a 28% rise in direct-to-kitchen millet orders this winter, driven by neighborhood tiffin cooks and household buyers seeking unpolished grains harvested within 120 kilometers of Bengaluru. With input costs cut by nearly half compared to irrigated cane, growers say soil earthworm activity has visibly rebounded within two seasons.
+            </p>
+            <div class="pt-xs">
+              <button id="lead-toggle-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="toggleLeadStory()" class="inline-flex items-center gap-xs bg-transparent text-primary py-xs rounded-none border-b border-primary font-label text-label-md hover:text-secondary hover:border-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Read Full Field Report →</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Weekly Crop & Mandi Advisories Table -->
+      <section class="py-xl md:py-2xl border-b border-outline-variant" aria-labelledby="heading-crop-table">
+        <div class="flex flex-wrap items-center justify-between gap-md mb-lg">
+          <div>
+            <h2 id="heading-crop-table" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Weekly Crop &amp; Mandi Advisories
+            </h2>
+            <p class="mt-xs font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Verified taluk procurement rates, soil moisture notes, and harvest windows for Week 51 (21–27 December 2026).
+            </p>
+          </div>
+          <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">
+            Updated Monday 06:00 AM IST
+          </span>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full border border-outline-variant bg-surface">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container-low">
+                  <th scope="col" class="px-md py-sm font-label text-label-sm uppercase text-on-surface-variant">Crop / Grain</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm uppercase text-on-surface-variant">Region / Taluk</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm uppercase text-on-surface-variant">Mandi / MSP Rate</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm uppercase text-on-surface-variant">Soil &amp; Moisture</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm uppercase text-on-surface-variant">Field Advisory</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-md py-md font-headline text-headline-sm text-on-surface">Foxtail Millet (Navane)</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-variant">Mandya &amp; Malavalli</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface tabular-nums">₹4,150 / qtl</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-variant">Red sandy loam · Optimal</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface">Harvest dry panicles before morning mist</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-md py-md font-headline text-headline-sm text-on-surface">Finger Millet (Ragi)</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-variant">Tumakuru &amp; Ramanagara</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface tabular-nums">₹4,290 / qtl</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-variant">Moderate · Dry spell</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface">Cooperative MSP window open until 15 Jan</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-md py-md font-headline text-headline-sm text-on-surface">White Sorghum (Jowar)</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-variant">Dharwad &amp; Haveri</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface tabular-nums">₹3,371 / qtl</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-variant">Black cotton · Retentive</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface">Monitor earheads for early winter aphids</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-md py-md font-headline text-headline-sm text-on-surface">Red Gram (Tur Dal)</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-variant">Kalaburagi &amp; Bidar</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface tabular-nums">₹7,550 / qtl</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-variant">Deep clay · Dry</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface">Pod filling complete; sun-dry to 10% moisture</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Regional Field Dispatches (3-Column Broadsheet Grid) -->
+      <section class="py-xl md:py-2xl border-b border-outline-variant" aria-labelledby="heading-regional-dispatches">
+        <div class="flex flex-wrap items-center justify-between gap-md mb-lg pb-sm border-b border-outline-variant">
+          <h2 id="heading-regional-dispatches" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+            Regional Field Dispatches
+          </h2>
+          <span class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">
+            Issue 12 · Rural Correspondents
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-xl md:gap-0">
+          <!-- Dispatch 1 -->
+          <article class="ag-dispatch md:pr-lg md:border-r md:border-outline-variant flex flex-col gap-sm" data-topic="millets">
+            <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">Soil &amp; Millets</span>
+            <h3 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+              Green Manure &amp; Sunn Hemp Intercropping in Tumakuru
+            </h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              By Shashidhar Gowda · 21 Dec 2026
+            </p>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Smallholders turning sunn hemp biomass back into the topsoil ahead of winter pulses reported stronger moisture retention through late December dry spells without synthetic urea.
+            </p>
+          </article>
+
+          <!-- Dispatch 2 -->
+          <article class="ag-dispatch md:px-lg md:border-r md:border-outline-variant flex flex-col gap-sm" data-topic="irrigation">
+            <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">Monsoon &amp; Irrigation</span>
+            <h3 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+              Village Tank Desilting Lifts Borewell Tables Across Hassan
+            </h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              By Nandini Urs · 21 Dec 2026
+            </p>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Post-northeast monsoon tank storage stands at 74% capacity across Mysuru and Hassan, easing pumping hours for winter vegetable growers supplying Bengaluru's morning markets.
+            </p>
+          </article>
+
+          <!-- Dispatch 3 -->
+          <article class="ag-dispatch md:pl-lg flex flex-col gap-sm" data-topic="portraits">
+            <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">Farmer Portraits</span>
+            <h3 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+              Nagamma's 38-Variety Native Seed Library in Chamarajanagar
+            </h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              By Raghavendra Kulkarni · 21 Dec 2026
+            </p>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              In mud-plastered bamboo bins, a sixty-year-old seed saver preserves drought-tolerant ragi, black sesame, and heirloom field beans shared interest-free with neighboring women farmers.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Rainfall & Soil Moisture Bulletin Strip -->
+      <section class="py-xl" aria-labelledby="heading-bulletin">
+        <div class="border border-outline-variant bg-surface-container-low p-lg">
+          <div class="border-b border-outline-variant pb-sm mb-md flex flex-wrap items-center justify-between gap-sm">
+            <h2 id="heading-bulletin" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+              Weekly Agromet &amp; Procurement Bulletin
+            </h2>
+            <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">
+              Karnataka State Summary
+            </span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg md:gap-0">
+            <div class="md:pr-lg md:border-r md:border-outline-variant flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">Cauvery Basin Tank Storage</span>
+              <span class="font-display text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">74% Capacity</span>
+              <p class="font-body text-body-sm text-on-surface-variant">Up 11% from last December across Mysuru, Mandya, and Hassan.</p>
+            </div>
+            <div class="md:px-lg md:border-r md:border-outline-variant flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">Cooperative Procurement</span>
+              <span class="font-display text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">14 Taluk Centers</span>
+              <p class="font-body text-body-sm text-on-surface-variant">Direct MSP bank settlement within 10 working days for ragi and jowar.</p>
+            </div>
+            <div class="md:pl-lg flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">Direct Kitchen Sourcing</span>
+              <span class="font-display text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">+28% Winter Demand</span>
+              <p class="font-body text-body-sm text-on-surface-variant">Unpolished foxtail millet &amp; red rice orders from Bengaluru home kitchens.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER (DOUBLE-RULE NEWSPAPER COLOPHON — SHELL PARITY) -->
+    <footer class="w-full max-w-[1240px] mx-auto px-md md:px-xl mt-2xl pb-2xl">
+      <div class="border-t-2 border-on-surface pt-xs">
+        <div class="border-t border-outline-variant pt-xl grid grid-cols-1 md:grid-cols-3 gap-xl">
+          <!-- Column 1: Brand Note -->
+          <div class="flex flex-col gap-sm">
+            <span class="font-display text-headline-md text-on-surface" data-design-text-token="headline-md">
+              TERRA &amp; HEARTH
+            </span>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              An independent Indian print-inspired weekly journal covering agriculture, classical Ayurvedic living, and neighborhood home-cooked tiffins.
+            </p>
+            <p class="font-label text-label-sm uppercase text-on-surface-variant pt-xs" data-design-text-token="label-sm">
+              © 2026 Terra &amp; Hearth · Bengaluru
+            </p>
+          </div>
+
+          <!-- Column 2: Quick Links to All Tabs -->
+          <div class="flex flex-col gap-sm">
+            <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">
+              Sections
+            </span>
+            <ul class="flex flex-col gap-xs font-body text-body-sm">
+              <li><a href="../terra-and-hearth-journal/TerraAndHearthJournal.html" class="text-on-surface hover:text-secondary underline-offset-4 hover:underline">Overview</a></li>
+              <li><a href="#top" class="text-on-surface font-medium underline underline-offset-4">Agriculture News</a></li>
+              <li><a href="../terra-and-hearth-journal/TerraAndHearthJournal.html#ayurvedic" class="text-on-surface hover:text-secondary underline-offset-4 hover:underline">Ayurvedic</a></li>
+              <li><a href="../terra-and-hearth-journal/TerraAndHearthJournal.html#food" class="text-on-surface hover:text-secondary underline-offset-4 hover:underline">Home-Cooked Food</a></li>
+              <li><a href="../terra-and-hearth-journal/TerraAndHearthJournal.html#info" class="text-on-surface hover:text-secondary underline-offset-4 hover:underline">Get More Info</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Minimal Bottom-Border Newsletter Signup -->
+          <div class="flex flex-col gap-sm">
+            <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">
+              Monday Morning Edition
+            </span>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Receive one weekly dispatch and open neighborhood tiffin menus.
+            </p>
+            <form id="newsletter-form" class="mt-xs flex items-end gap-md border-b border-on-surface pb-xs" onsubmit="handleSubscribe(event)">
+              <label for="newsletter-email" class="sr-only">Email address</label>
+              <input id="newsletter-email" type="email" required placeholder="Email address" class="flex-1 bg-transparent border-0 focus:ring-0 p-0 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant">
+              <button type="submit" class="font-label text-label-md text-primary border-b border-primary hover:text-secondary hover:border-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Subscribe →</span>
+              </button>
+            </form>
+            <p id="newsletter-feedback" hidden class="font-caption italic text-caption-italic text-primary"></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function toggleSearch() {
+      const form = document.getElementById('header-search-form');
+      const btn = document.getElementById('search-toggle-btn');
+      const input = document.getElementById('journal-search-input');
+      const isHidden = form.classList.contains('hidden');
+      if (isHidden) {
+        form.classList.remove('hidden');
+        form.classList.add('flex');
+        btn.setAttribute('aria-expanded', 'true');
+        input.focus();
+      } else {
+        form.classList.add('hidden');
+        form.classList.remove('flex');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      const q = document.getElementById('journal-search-input').value.trim().toLowerCase();
+      if (!q) return;
+      const bar = document.getElementById('search-results-bar');
+      const summary = document.getElementById('search-results-summary');
+      const cards = document.querySelectorAll('.ag-dispatch');
+      let matches = 0;
+      cards.forEach((card) => {
+        const hit = card.textContent.toLowerCase().includes(q);
+        card.style.opacity = hit ? '1' : '0.35';
+        if (hit) matches++;
+      });
+      bar.hidden = false;
+      summary.textContent = matches + ' regional dispatch' + (matches === 1 ? '' : 'es') + ' matching "' + q + '" highlighted below.';
+    }
+
+    function clearSearch() {
+      document.getElementById('journal-search-input').value = '';
+      document.getElementById('search-results-bar').hidden = true;
+      document.querySelectorAll('.ag-dispatch').forEach((card) => {
+        card.style.opacity = '1';
+      });
+    }
+
+    function filterTopic(topic, btn) {
+      document.querySelectorAll('.topic-btn').forEach((b) => {
+        b.classList.remove('border-secondary', 'text-on-surface');
+        b.classList.add('border-transparent', 'text-on-surface-variant');
+      });
+      btn.classList.add('border-secondary', 'text-on-surface');
+      btn.classList.remove('border-transparent', 'text-on-surface-variant');
+
+      document.querySelectorAll('.ag-dispatch').forEach((card) => {
+        if (topic === 'all' || card.dataset.topic === topic || topic === 'mandi') {
+          card.style.opacity = '1';
+        } else {
+          card.style.opacity = '0.35';
+        }
+      });
+    }
+
+    function toggleLeadStory() {
+      const more = document.getElementById('lead-story-more');
+      const btn = document.getElementById('lead-toggle-btn');
+      const isHidden = more.hidden;
+      more.hidden = !isHidden;
+      btn.querySelector('span').textContent = isHidden ? 'Collapse Field Report ↑' : 'Read Full Field Report →';
+    }
+
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const email = document.getElementById('newsletter-email').value.trim();
+      const feedback = document.getElementById('newsletter-feedback');
+      feedback.textContent = 'Thank you. ' + email + ' is added to Monday’s print digest.';
+      feedback.hidden = false;
+      document.getElementById('newsletter-email').value = '';
+    }
+  </script>
+
+
+</body></html>
