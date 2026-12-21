@@ -1,0 +1,615 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home-Cooked Tiffin Kitchens &amp; Daily Menu Catalog — Terra &amp; Hearth</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F6F3EC',
+        'surface-container-low': '#EFECE4',
+        'surface-container': '#E8E4DA',
+        'on-surface': '#1F1E1C',
+        'on-surface-variant': '#5A5751',
+        'outline': '#8C877C',
+        'outline-variant': '#D8D3C8',
+        'primary': '#214231',
+        'on-primary': '#F6F3EC',
+        'secondary': '#A64B2A',
+        'on-secondary': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'xs': '2px',
+        'sm': '2px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Playfair Display"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'caption-italic': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.9px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '1.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'tab-switch': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .drop-cap::first-letter {
+      float: left;
+      font-family: "Playfair Display", serif;
+      font-size: 3.5rem;
+      line-height: 0.85;
+      padding-right: 0.5rem;
+      padding-top: 0.2rem;
+      font-weight: 700;
+      color: #1F1E1C;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-surface-container selection:text-on-surface">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER & MASTHEAD (SHELL PARITY) -->
+    <header class="w-full max-w-[1240px] mx-auto px-md md:px-xl pt-md">
+      <!-- Top Utility Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-sm pb-sm border-b border-outline-variant">
+        <p class="font-label text-label-sm uppercase text-on-surface-variant">
+          <span data-design-text-token="label-sm">Vol. IV · No. 12 — Monday, 21 December 2026</span>
+        </p>
+
+        <div class="flex items-center gap-sm">
+          <form id="header-search-form" class="hidden items-center border-b border-on-surface" onsubmit="handleSearchSubmit(event)">
+            <label for="journal-search-input" class="sr-only">Search tiffin kitchens</label>
+            <input id="journal-search-input" type="search" placeholder="Search chef, area, sambar, millet..." class="bg-transparent border-0 focus:ring-0 px-xs py-xs font-body text-body-sm text-on-surface placeholder:text-on-surface-variant w-48 md:w-64">
+            <button type="submit" class="font-label text-label-sm uppercase text-primary px-xs py-xs hover:text-secondary transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Go</span>
+            </button>
+          </form>
+          <button id="search-toggle-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-expanded="false" aria-controls="header-search-form" onclick="toggleSearch()" class="inline-flex items-center gap-xs px-sm py-xs rounded-none border border-transparent hover:border-outline-variant bg-surface text-on-surface font-label text-label-sm uppercase transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">search</span>
+            <span data-design-text-token="label-sm">Search</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Feedback Banner -->
+      <div id="search-results-bar" hidden class="bg-surface-container-low border-b border-outline-variant px-md py-sm flex items-center justify-between gap-md">
+        <p id="search-results-summary" class="font-body text-body-sm text-on-surface"></p>
+        <button type="button" onclick="clearSearch()" class="font-label text-label-sm uppercase text-secondary border-b border-secondary">
+          <span data-design-text-token="label-sm">Clear</span>
+        </button>
+      </div>
+
+      <!-- Centered Masthead -->
+      <div class="py-lg md:py-xl text-center">
+        <a href="../terra-and-hearth-journal/TerraAndHearthJournal.html" class="inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+          <span class="block font-display text-display-xl-mobile md:text-display-xl text-on-surface tracking-tight" data-design-text-token="display-xl">
+            TERRA &amp; HEARTH
+          </span>
+        </a>
+        <p class="mt-xs font-caption italic text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          An Independent Journal of Soil, Wellness &amp; Home Kitchens
+        </p>
+      </div>
+
+      <!-- Centered Middle-Top Tab Bar (Home-Cooked Food Active) -->
+      <nav aria-label="Primary journal sections" class="w-full">
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Journal desks" class="flex flex-wrap items-center justify-center gap-x-lg md:gap-x-xl gap-y-sm border-y border-outline-variant py-md">
+            <a href="../terra-and-hearth-journal/TerraAndHearthJournal.html" role="tab" id="tab-overview" aria-selected="false" tabindex="-1" class="pb-xs border-b-2 border-transparent font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-tab-switch">
+              <span data-design-text-token="label-md">Overview</span>
+            </a>
+            <a href="../agriculture-news-desk/AgricultureNewsDesk.html" role="tab" id="tab-agriculture" aria-selected="false" tabindex="-1" class="pb-xs border-b-2 border-transparent font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-tab-switch">
+              <span data-design-text-token="label-md">Agriculture News</span>
+            </a>
+            <a href="../terra-and-hearth-journal/TerraAndHearthJournal.html#ayurvedic" role="tab" id="tab-ayurvedic" aria-selected="false" tabindex="-1" class="pb-xs border-b-2 border-transparent font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-tab-switch">
+              <span data-design-text-token="label-md">Ayurvedic</span>
+            </a>
+            <a href="#top" role="tab" id="tab-food" aria-selected="true" tabindex="0" class="pb-xs border-b-2 border-secondary font-label text-label-md uppercase text-on-surface transition-colors duration-tab-switch">
+              <span data-design-text-token="label-md">Home-Cooked Food</span>
+            </a>
+            <a href="../terra-and-hearth-journal/TerraAndHearthJournal.html#info" role="tab" id="tab-info" aria-selected="false" tabindex="-1" class="pb-xs border-b-2 border-transparent font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-tab-switch">
+              <span data-design-text-token="label-md">Get More Info</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT: HOME-COOKED TIFFIN KITCHENS & DAILY MENU CATALOG -->
+    <main id="top" class="flex-1 w-full max-w-[1240px] mx-auto px-md md:px-xl">
+
+      <!-- Desk Header & Neighborhood Filter Bar -->
+      <section class="py-xl border-b border-outline-variant">
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">
+            Desk 03 · Home-Cooked Food · Women-Led Neighborhood Tiffins
+          </span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            Home-Cooked Tiffin Kitchens &amp; Daily Menu Catalog
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            Daily rice, sambar, rasam, millet meals, and steamed idlis cooked fresh each morning by vetted neighborhood housewife chefs in their own family kitchens.
+          </p>
+        </div>
+
+        <!-- Sharp-edged Neighborhood Filters -->
+        <div class="mt-lg pt-md border-t border-outline-variant flex flex-wrap items-center gap-md" role="group" aria-label="Filter tiffin kitchens">
+          <span class="font-label text-label-sm uppercase text-on-surface-variant">Neighborhood:</span>
+          <button type="button" onclick="filterKitchens('all', this)" class="kitchen-filter-btn font-label text-label-md uppercase text-on-surface border-b-2 border-secondary pb-xs">All Kitchens</button>
+          <button type="button" onclick="filterKitchens('jayanagar', this)" class="kitchen-filter-btn font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface border-b-2 border-transparent pb-xs">Jayanagar</button>
+          <button type="button" onclick="filterKitchens('malleshwaram', this)" class="kitchen-filter-btn font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface border-b-2 border-transparent pb-xs">Malleshwaram</button>
+          <button type="button" onclick="filterKitchens('indiranagar', this)" class="kitchen-filter-btn font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface border-b-2 border-transparent pb-xs">Indiranagar</button>
+          <button type="button" onclick="filterKitchens('basavanagudi', this)" class="kitchen-filter-btn font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface border-b-2 border-transparent pb-xs">Basavanagudi</button>
+        </div>
+      </section>
+
+      <!-- Lead Feature & Kitchen Standards -->
+      <section class="py-xl md:py-2xl border-b border-outline-variant" aria-labelledby="lead-food-title">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+          <figure class="lg:col-span-7 flex flex-col gap-xs">
+            <div class="border border-outline-variant rounded-xs overflow-hidden bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCghzzcH0HUq_ZiG3s0rxztTjhU0XIROwDwkLMk0Y9I5rngGrflE3YD3J4qmkdYKjwMlCxolxJUaoR4RN5s9O3rExotYVzOCCggWD-nGASKW3Lw6EGcHVMjTIgJOhT55uYV_JK2r9z11aF9mwnrkaVvGYoOUJxgkN2HcSlzd2YLPDXNHM5rDmNuBHMjFnj6ONNhDDcTlcOO1wZ7YZMfdfpDlUJVhSdgMHj4FlxvgAQikqDScOZqghjI4lE" alt="Home-Cooked Food chalkboard behind brass bowls of sambar, rasam, millet, steamed rice, and idli" class="w-full h-auto aspect-video object-cover block">
+            </div>
+            <figcaption class="font-caption text-caption-italic italic text-on-surface-variant" data-design-text-token="caption-italic">
+              Morning batch in Jayanagar: hand-ground coconut chutney, steamed idlis on banana leaf, and brass vessels of drumstick sambar, pepper rasam, and foxtail millet.
+            </figcaption>
+          </figure>
+
+          <div class="lg:col-span-5 flex flex-col gap-md">
+            <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">
+              Kitchen Feature · Issue 12
+            </span>
+            <h2 id="lead-food-title" class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Inside Four Neighborhood Kitchens Keeping Traditional Rasam &amp; Millet Alive
+            </h2>
+            <p class="font-body text-body-sm text-on-surface-variant text-balance" data-design-text-token="body-sm">
+              By Kavitha Deshpande · Monday, 21 December 2026
+            </p>
+            <p class="drop-cap font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+              Every morning at seven, four home kitchens across Jayanagar, Malleshwaram, Indiranagar, and Basavanagudi begin tempering mustard seeds, curry leaves, and stone-ground sambar masala. Each housewife chef prepares only 15 to 25 tiffins a day—using cold-pressed oils, unpolished millets, and zero commercial preservatives.
+            </p>
+
+            <div class="border border-outline-variant bg-surface-container-low p-md flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-on-surface" data-design-text-token="label-sm">Vetted Home-Kitchen Standards</span>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                In-person kitchen inspection · FSSAI home-kitchen registered · Steel dabba or food-grade leaf packaging · Morning cutoff between 08:45 AM &amp; 10:00 AM.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Daily Menu Catalog (2x2 Kitchen Cards) -->
+      <section class="py-xl md:py-2xl border-b border-outline-variant" aria-labelledby="heading-menu-catalog">
+        <div class="flex flex-wrap items-center justify-between gap-md mb-lg pb-sm border-b border-outline-variant">
+          <h2 id="heading-menu-catalog" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+            Today's Home-Cooked Menus — Monday, 21 December
+          </h2>
+          <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">
+            4 Verified Kitchens Open
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+          <!-- Kitchen 1 -->
+          <article class="kitchen-card border border-outline-variant bg-surface p-lg flex flex-col gap-md" data-area="jayanagar">
+            <div class="flex items-start justify-between gap-md border-b border-outline-variant pb-sm">
+              <div>
+                <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">Jayanagar 4th Block</span>
+                <h3 class="mt-xs font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Smt. Padma Rao</h3>
+              </div>
+              <span class="font-label text-label-sm uppercase text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+                Cutoff: 09:30 AM
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">Monday Lunch Dabba</span>
+              <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                Steamed unpolished red rice, drumstick &amp; ash-gourd sambar, fresh crushed pepper rasam, beans palya, and homemade curd.
+              </p>
+            </div>
+
+            <div class="mt-auto pt-sm border-t border-outline-variant flex flex-wrap items-center justify-between gap-md">
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">
+                Single Tiffin: <strong class="text-on-surface">₹140</strong> · Weekly: <strong class="text-on-surface">₹780</strong>
+              </span>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openInquiryModal('Smt. Padma Rao', 'Jayanagar 4th Block')" class="inline-flex items-center gap-xs bg-primary text-on-primary px-md py-sm rounded-none font-label text-label-md hover:bg-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Inquire for Tiffin →</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Kitchen 2 -->
+          <article class="kitchen-card border border-outline-variant bg-surface p-lg flex flex-col gap-md" data-area="malleshwaram">
+            <div class="flex items-start justify-between gap-md border-b border-outline-variant pb-sm">
+              <div>
+                <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">Malleshwaram 8th Cross</span>
+                <h3 class="mt-xs font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Smt. Lakshmi Hegde</h3>
+              </div>
+              <span class="font-label text-label-sm uppercase text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+                Cutoff: 09:00 AM
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">Monday Millet &amp; Idli Tiffin</span>
+              <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                Foxtail millet bisibelebath with roasted cashews, two soft steamed idlis, ginger-curry-leaf curd rice, and coconut chutney.
+              </p>
+            </div>
+
+            <div class="mt-auto pt-sm border-t border-outline-variant flex flex-wrap items-center justify-between gap-md">
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">
+                Single Tiffin: <strong class="text-on-surface">₹150</strong> · Weekly: <strong class="text-on-surface">₹840</strong>
+              </span>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openInquiryModal('Smt. Lakshmi Hegde', 'Malleshwaram 8th Cross')" class="inline-flex items-center gap-xs bg-primary text-on-primary px-md py-sm rounded-none font-label text-label-md hover:bg-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Inquire for Tiffin →</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Kitchen 3 -->
+          <article class="kitchen-card border border-outline-variant bg-surface p-lg flex flex-col gap-md" data-area="indiranagar">
+            <div class="flex items-start justify-between gap-md border-b border-outline-variant pb-sm">
+              <div>
+                <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">Indiranagar 12th Main</span>
+                <h3 class="mt-xs font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Smt. Revathi Iyer</h3>
+              </div>
+              <span class="font-label text-label-sm uppercase text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+                Cutoff: 08:45 AM
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">Monday Homestyle Meal</span>
+              <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                Three stone-ground idlis, freshly ground arachuvitta sambar, ripe tomato-coriander rasam, steamed sona masoori rice, and papad.
+              </p>
+            </div>
+
+            <div class="mt-auto pt-sm border-t border-outline-variant flex flex-wrap items-center justify-between gap-md">
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">
+                Single Tiffin: <strong class="text-on-surface">₹145</strong> · Weekly: <strong class="text-on-surface">₹810</strong>
+              </span>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openInquiryModal('Smt. Revathi Iyer', 'Indiranagar 12th Main')" class="inline-flex items-center gap-xs bg-primary text-on-primary px-md py-sm rounded-none font-label text-label-md hover:bg-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Inquire for Tiffin →</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Kitchen 4 -->
+          <article class="kitchen-card border border-outline-variant bg-surface p-lg flex flex-col gap-md" data-area="basavanagudi">
+            <div class="flex items-start justify-between gap-md border-b border-outline-variant pb-sm">
+              <div>
+                <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">Basavanagudi</span>
+                <h3 class="mt-xs font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Smt. Sumitra Patil</h3>
+              </div>
+              <span class="font-label text-label-sm uppercase text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+                Cutoff: 10:00 AM
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">Monday North-Karnataka Millet Plate</span>
+              <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                Hand-patted jowar bhakri, ragi mudde, amaranth greens sambar, garlic-sesame chutney powder, and little millet rice.
+              </p>
+            </div>
+
+            <div class="mt-auto pt-sm border-t border-outline-variant flex flex-wrap items-center justify-between gap-md">
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">
+                Single Tiffin: <strong class="text-on-surface">₹135</strong> · Weekly: <strong class="text-on-surface">₹750</strong>
+              </span>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openInquiryModal('Smt. Sumitra Patil', 'Basavanagudi')" class="inline-flex items-center gap-xs bg-primary text-on-primary px-md py-sm rounded-none font-label text-label-md hover:bg-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Inquire for Tiffin →</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Weekly Tiffin Schedule & Delivery Table -->
+      <section class="py-xl" aria-labelledby="heading-tiffin-schedule">
+        <div class="flex flex-wrap items-center justify-between gap-md mb-lg">
+          <div>
+            <h2 id="heading-tiffin-schedule" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Weekly Delivery &amp; Cutoff Directory
+            </h2>
+            <p class="mt-xs font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Delivery window: 12:15 PM – 01:15 PM IST across listed radius. Steel dabba exchange available for weekly subscribers.
+            </p>
+          </div>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full border border-outline-variant bg-surface">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container-low">
+                  <th scope="col" class="px-md py-sm font-label text-label-sm uppercase text-on-surface-variant">Chef Name</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm uppercase text-on-surface-variant">Neighborhood</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm uppercase text-on-surface-variant">Daily Specialty</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm uppercase text-on-surface-variant">Order Cutoff</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm uppercase text-on-surface-variant text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-md py-md font-headline text-headline-sm text-on-surface">Smt. Padma Rao</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-variant">Jayanagar 4th Block</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface">Red rice, drumstick sambar, pepper rasam</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-variant tabular-nums">09:30 AM</td>
+                  <td class="px-md py-md text-right">
+                    <button type="button" onclick="openInquiryModal('Smt. Padma Rao', 'Jayanagar 4th Block')" class="font-label text-label-md text-primary border-b border-primary hover:text-secondary hover:border-secondary">Inquire →</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-md py-md font-headline text-headline-sm text-on-surface">Smt. Lakshmi Hegde</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-variant">Malleshwaram 8th Cross</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface">Foxtail millet bisibelebath, curd rice, idli</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-variant tabular-nums">09:00 AM</td>
+                  <td class="px-md py-md text-right">
+                    <button type="button" onclick="openInquiryModal('Smt. Lakshmi Hegde', 'Malleshwaram 8th Cross')" class="font-label text-label-md text-primary border-b border-primary hover:text-secondary hover:border-secondary">Inquire →</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-md py-md font-headline text-headline-sm text-on-surface">Smt. Revathi Iyer</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-variant">Indiranagar 12th Main</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface">Steamed idli, arachuvitta sambar, tomato rasam</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-variant tabular-nums">08:45 AM</td>
+                  <td class="px-md py-md text-right">
+                    <button type="button" onclick="openInquiryModal('Smt. Revathi Iyer', 'Indiranagar 12th Main')" class="font-label text-label-md text-primary border-b border-primary hover:text-secondary hover:border-secondary">Inquire →</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-md py-md font-headline text-headline-sm text-on-surface">Smt. Sumitra Patil</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-variant">Basavanagudi</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface">Jowar bhakri, ragi mudde, greens sambar, millet</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-variant tabular-nums">10:00 AM</td>
+                  <td class="px-md py-md text-right">
+                    <button type="button" onclick="openInquiryModal('Smt. Sumitra Patil', 'Basavanagudi')" class="font-label text-label-md text-primary border-b border-primary hover:text-secondary hover:border-secondary">Inquire →</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER (DOUBLE-RULE NEWSPAPER COLOPHON — SHELL PARITY) -->
+    <footer class="w-full max-w-[1240px] mx-auto px-md md:px-xl mt-2xl pb-2xl">
+      <div class="border-t-2 border-on-surface pt-xs">
+        <div class="border-t border-outline-variant pt-xl grid grid-cols-1 md:grid-cols-3 gap-xl">
+          <!-- Column 1: Brand Note -->
+          <div class="flex flex-col gap-sm">
+            <span class="font-display text-headline-md text-on-surface" data-design-text-token="headline-md">
+              TERRA &amp; HEARTH
+            </span>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              An independent Indian print-inspired weekly journal covering agriculture, classical Ayurvedic living, and neighborhood home-cooked tiffins.
+            </p>
+            <p class="font-label text-label-sm uppercase text-on-surface-variant pt-xs" data-design-text-token="label-sm">
+              © 2026 Terra &amp; Hearth · Bengaluru
+            </p>
+          </div>
+
+          <!-- Column 2: Quick Links to All Tabs -->
+          <div class="flex flex-col gap-sm">
+            <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">
+              Sections
+            </span>
+            <ul class="flex flex-col gap-xs font-body text-body-sm">
+              <li><a href="../terra-and-hearth-journal/TerraAndHearthJournal.html" class="text-on-surface hover:text-secondary underline-offset-4 hover:underline">Overview</a></li>
+              <li><a href="../agriculture-news-desk/AgricultureNewsDesk.html" class="text-on-surface hover:text-secondary underline-offset-4 hover:underline">Agriculture News</a></li>
+              <li><a href="../terra-and-hearth-journal/TerraAndHearthJournal.html#ayurvedic" class="text-on-surface hover:text-secondary underline-offset-4 hover:underline">Ayurvedic</a></li>
+              <li><a href="#top" class="text-on-surface font-medium underline underline-offset-4">Home-Cooked Food</a></li>
+              <li><a href="../terra-and-hearth-journal/TerraAndHearthJournal.html#info" class="text-on-surface hover:text-secondary underline-offset-4 hover:underline">Get More Info</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Minimal Bottom-Border Newsletter Signup -->
+          <div class="flex flex-col gap-sm">
+            <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">
+              Monday Morning Edition
+            </span>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Receive one weekly dispatch and open neighborhood tiffin menus.
+            </p>
+            <form id="newsletter-form" class="mt-xs flex items-end gap-md border-b border-on-surface pb-xs" onsubmit="handleSubscribe(event)">
+              <label for="newsletter-email" class="sr-only">Email address</label>
+              <input id="newsletter-email" type="email" required placeholder="Email address" class="flex-1 bg-transparent border-0 focus:ring-0 p-0 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant">
+              <button type="submit" class="font-label text-label-md text-primary border-b border-primary hover:text-secondary hover:border-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Subscribe →</span>
+              </button>
+            </form>
+            <p id="newsletter-feedback" hidden class="font-caption italic text-caption-italic text-primary"></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- SHARP-EDGED TIFFIN INQUIRY MODAL -->
+  <div id="inquiry-modal" hidden class="fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-md">
+    <div role="dialog" aria-modal="true" aria-labelledby="modal-chef-title" class="w-full max-w-md bg-surface border border-on-surface p-xl flex flex-col gap-md">
+      <div class="flex items-start justify-between gap-md border-b border-outline-variant pb-sm">
+        <div>
+          <span class="font-label text-label-sm uppercase text-secondary">Home Kitchen Inquiry</span>
+          <h2 id="modal-chef-title" class="font-headline text-headline-md text-on-surface">Smt. Padma Rao</h2>
+          <p id="modal-chef-area" class="font-body text-body-sm text-on-surface-variant">Jayanagar 4th Block</p>
+        </div>
+        <button type="button" onclick="closeInquiryModal()" aria-label="Close inquiry dialog" class="p-xs text-on-surface hover:text-secondary">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form onsubmit="submitInquiry(event)" class="flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <label for="inquiry-name" class="font-label text-label-sm uppercase text-on-surface-variant">Your Name</label>
+          <input id="inquiry-name" type="text" required placeholder="e.g., Ananya Rao" class="bg-surface border border-outline-variant rounded-none px-sm py-sm font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="inquiry-phone" class="font-label text-label-sm uppercase text-on-surface-variant">Phone / WhatsApp</label>
+          <input id="inquiry-phone" type="tel" required placeholder="+91 98450 00000" class="bg-surface border border-outline-variant rounded-none px-sm py-sm font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+        </div>
+        <div class="flex items-center justify-end gap-md pt-sm">
+          <button type="button" onclick="closeInquiryModal()" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">Cancel</button>
+          <button type="submit" class="bg-primary text-on-primary px-lg py-sm rounded-none font-label text-label-md hover:bg-on-surface transition-colors duration-state-change">Send Inquiry →</button>
+        </div>
+      </form>
+      <p id="inquiry-confirmation" hidden class="font-caption italic text-caption-italic text-primary border-t border-outline-variant pt-sm"></p>
+    </div>
+  </div>
+
+  <script>
+    function toggleSearch() {
+      const form = document.getElementById('header-search-form');
+      const btn = document.getElementById('search-toggle-btn');
+      const input = document.getElementById('journal-search-input');
+      const isHidden = form.classList.contains('hidden');
+      if (isHidden) {
+        form.classList.remove('hidden');
+        form.classList.add('flex');
+        btn.setAttribute('aria-expanded', 'true');
+        input.focus();
+      } else {
+        form.classList.add('hidden');
+        form.classList.remove('flex');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      const q = document.getElementById('journal-search-input').value.trim().toLowerCase();
+      if (!q) return;
+      const bar = document.getElementById('search-results-bar');
+      const summary = document.getElementById('search-results-summary');
+      const cards = document.querySelectorAll('.kitchen-card');
+      let matches = 0;
+      cards.forEach((card) => {
+        const hit = card.textContent.toLowerCase().includes(q);
+        card.style.opacity = hit ? '1' : '0.35';
+        if (hit) matches++;
+      });
+      bar.hidden = false;
+      summary.textContent = matches + ' home kitchen' + (matches === 1 ? '' : 's') + ' matching "' + q + '" highlighted below.';
+    }
+
+    function clearSearch() {
+      document.getElementById('journal-search-input').value = '';
+      document.getElementById('search-results-bar').hidden = true;
+      document.querySelectorAll('.kitchen-card').forEach((card) => {
+        card.style.opacity = '1';
+      });
+    }
+
+    function filterKitchens(area, btn) {
+      document.querySelectorAll('.kitchen-filter-btn').forEach((b) => {
+        b.classList.remove('border-secondary', 'text-on-surface');
+        b.classList.add('border-transparent', 'text-on-surface-variant');
+      });
+      btn.classList.add('border-secondary', 'text-on-surface');
+      btn.classList.remove('border-transparent', 'text-on-surface-variant');
+
+      document.querySelectorAll('.kitchen-card').forEach((card) => {
+        card.style.opacity = (area === 'all' || card.dataset.area === area) ? '1' : '0.35';
+      });
+    }
+
+    function openInquiryModal(chefName, area) {
+      document.getElementById('modal-chef-title').textContent = chefName;
+      document.getElementById('modal-chef-area').textContent = area;
+      document.getElementById('inquiry-confirmation').hidden = true;
+      document.getElementById('inquiry-modal').hidden = false;
+    }
+
+    function closeInquiryModal() {
+      document.getElementById('inquiry-modal').hidden = true;
+    }
+
+    function submitInquiry(e) {
+      e.preventDefault();
+      const chef = document.getElementById('modal-chef-title').textContent;
+      const conf = document.getElementById('inquiry-confirmation');
+      conf.textContent = 'Inquiry noted for ' + chef + '. Our kitchen coordinator will confirm availability before the morning cutoff.';
+      conf.hidden = false;
+    }
+
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const email = document.getElementById('newsletter-email').value.trim();
+      const feedback = document.getElementById('newsletter-feedback');
+      feedback.textContent = 'Thank you. ' + email + ' is added to Monday’s print digest.';
+      feedback.hidden = false;
+      document.getElementById('newsletter-email').value = '';
+    }
+  </script>
+
+
+</body></html>
