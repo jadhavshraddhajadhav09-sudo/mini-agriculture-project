@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <rect width="1200" height="675" fill="#EFECE4"/>
+  <rect x="24" y="24" width="1152" height="627" fill="none" stroke="#D8D3C8" stroke-width="2"/>
+  <circle cx="600" cy="280" r="95" fill="#A64B2A" opacity="0.22"/>
+  <path d="M 80 490 Q 360 390 600 450 T 1120 430 L 1120 530 L 80 530 Z" fill="#214231" opacity="0.22"/>
+  <path d="M 80 520 Q 420 440 740 490 T 1120 480 L 1120 550 L 80 550 Z" fill="#214231" opacity="0.38"/>
+  <text x="600" y="140" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#1F1E1C">AGRICULTURE NEWS DESK</text>
+  <text x="600" y="185" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#5A5751">Sunrise Over Mandya Farmland · Rain-Fed Foxtail Millet &amp; Pulses</text>
+  <text x="600" y="590" text-anchor="middle" font-family="sans-serif" font-size="14" letter-spacing="2" fill="#8C877C">TERRA &amp; HEARTH · PLACEHOLDER IMAGE</text>
+</svg>

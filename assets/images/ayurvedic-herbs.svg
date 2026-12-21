@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <rect width="1200" height="675" fill="#EFECE4"/>
+  <rect x="24" y="24" width="1152" height="627" fill="none" stroke="#D8D3C8" stroke-width="2"/>
+  <circle cx="520" cy="350" r="85" fill="#214231" opacity="0.2"/>
+  <circle cx="660" cy="365" r="70" fill="#A64B2A" opacity="0.25"/>
+  <rect x="545" y="370" width="110" height="75" rx="4" fill="#8C877C" opacity="0.5"/>
+  <text x="600" y="150" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#1F1E1C">AYURVEDIC LIVING</text>
+  <text x="600" y="195" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#5A5751">Krishna Tulsi · Raw Turmeric · Cinnamon · Morning Kashaya</text>
+  <text x="600" y="575" text-anchor="middle" font-family="sans-serif" font-size="14" letter-spacing="2" fill="#8C877C">TERRA &amp; HEARTH · PLACEHOLDER IMAGE</text>
+</svg>
